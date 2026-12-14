@@ -28,5 +28,8 @@ run: build
 clean:
 	rm -rf $(BUILD_DIR) $(PROJECT)
 
+icon:
+	swiftc -o /tmp/generate-icon Scripts/generate-icon.swift -framework Cocoa && /tmp/generate-icon
+
 e2e: build
 	Scripts/e2e-test.sh "$(APP)"

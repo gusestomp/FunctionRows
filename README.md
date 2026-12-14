@@ -33,6 +33,7 @@ Requirements: Xcode, [xcodegen](https://github.com/yonaskolb/XcodeGen)
 ```
 make build      # generates the Xcode project and builds Release
 make run        # builds and opens the app
+make icon       # regenerates the app icon (Scripts/generate-icon.swift)
 make e2e        # end-to-end test: drives real app switching and verifies
                 # the live keyboard mode flips (activates Terminal/Finder!)
 ```

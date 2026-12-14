@@ -31,3 +31,4 @@ targets:
         MACOSX_DEPLOYMENT_TARGET: "14.0"
         GENERATE_INFOPLIST_FILE: NO
         INFOPLIST_FILE: FunctionRows/Info.plist
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
