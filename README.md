@@ -1,5 +1,9 @@
 # FunctionRows
 
+<p align="center">
+  <img src="docs/icon.png" width="192" alt="FunctionRows icon">
+</p>
+
 A macOS menu bar tool that applies the **"Use F1, F2, etc. keys as standard
 function keys"** keyboard setting *per application*.
 
@@ -8,6 +12,10 @@ FunctionRows you pick a system-wide default — media keys or function keys —
 and the apps in your override list automatically get the opposite behavior
 while they are frontmost. The menu bar icon shows the live state: a filled
 F1 keycap for function-keys mode, an outline keycap for media-keys mode.
+
+<p align="center">
+  <img src="docs/popover.png" width="320" alt="FunctionRows menu bar popover">
+</p>
 
 ## Usage
 
@@ -80,3 +88,7 @@ Rules are stored in the app's UserDefaults
 [Fluor](https://github.com/Pyroh/Fluor) pioneered this mechanism. FunctionRows
 is a modern, smaller SwiftUI reimplementation with a simpler rule model
 (default + override list instead of per-app tri-state).
+
+## License
+
+MIT — see [LICENSE](LICENSE).
