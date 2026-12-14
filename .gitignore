@@ -1,0 +1,5 @@
+build/
+FunctionRows.xcodeproj/
+.DS_Store
+xcuserdata/
+*.xcuserstate

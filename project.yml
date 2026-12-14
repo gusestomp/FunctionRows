@@ -1,0 +1,33 @@
+name: FunctionRows
+options:
+  bundleIdPrefix: dev.zack
+  deploymentTarget:
+    macOS: "14.0"
+
+targets:
+  FunctionRows:
+    type: application
+    platform: macOS
+    deploymentTarget: "14.0"
+    sources:
+      - path: FunctionRows
+        excludes:
+          - Info.plist
+    info:
+      path: FunctionRows/Info.plist
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.zack.FunctionRows
+        PRODUCT_NAME: FunctionRows
+        SWIFT_OBJC_BRIDGING_HEADER: FunctionRows/Bridging/FunctionRows-Bridging-Header.h
+        # Ad-hoc signing: sufficient for local use and SMAppService login
+        # items on the machine that built the app. Set a real team ID for
+        # distribution.
+        CODE_SIGN_IDENTITY: "-"
+        CODE_SIGN_STYLE: Manual
+        DEVELOPMENT_TEAM: ""
+        ENABLE_HARDENED_RUNTIME: NO
+        SWIFT_VERSION: "5.0"
+        MACOSX_DEPLOYMENT_TARGET: "14.0"
+        GENERATE_INFOPLIST_FILE: NO
+        INFOPLIST_FILE: FunctionRows/Info.plist
