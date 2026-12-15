@@ -15,6 +15,13 @@ targets:
           - Info.plist
     info:
       path: FunctionRows/Info.plist
+      properties:
+        CFBundleShortVersionString: "1.0.0"
+        CFBundleVersion: "1"
+        # Agent app: no Dock icon, no app menu — menu bar only.
+        LSUIElement: true
+        LSMinimumSystemVersion: "$(MACOSX_DEPLOYMENT_TARGET)"
+        NSHumanReadableCopyright: ""
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: dev.zack.FunctionRows

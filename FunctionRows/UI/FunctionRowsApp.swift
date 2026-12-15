@@ -1,4 +1,5 @@
 import SwiftUI
+import AppKit
 
 @main
 struct FunctionRowsApp: App {
@@ -7,6 +8,11 @@ struct FunctionRowsApp: App {
     @State private var loginItems: LoginItemManager
 
     init() {
+        // Menu bar agent: never show in the Dock. LSUIElement in Info.plist
+        // is the primary mechanism; this guards against a misconfigured or
+        // unbundled launch.
+        NSApplication.shared.setActivationPolicy(.accessory)
+
         let rules = RulesStore.shared
         let engine = AppSwitchEngine(rules: rules)
         let loginItems = LoginItemManager.shared
