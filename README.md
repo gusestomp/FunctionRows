@@ -17,6 +17,19 @@ F1 keycap for function-keys mode, an outline keycap for media-keys mode.
   <img src="docs/popover.png" width="320" alt="FunctionRows menu bar popover">
 </p>
 
+## Download
+
+Grab the latest DMG from [**Releases**](https://github.com/gusestomp/FunctionRows/releases)
+— universal binary (Apple Silicon + Intel), macOS 14+. Drag it to
+`/Applications`.
+
+Releases are ad-hoc signed rather than notarized with a paid Apple Developer
+ID, so macOS shows a one-time "unidentified developer" warning on first
+launch: **right-click the app → Open → Open**, or click **Open Anyway** in
+System Settings → Privacy & Security. After that it launches normally forever.
+If you'd rather not deal with that, `make build` produces an identical app
+from source in about a minute.
+
 ## Usage
 
 1. Launch `FunctionRows.app` — an F1 keycap appears in the menu bar.
@@ -48,6 +61,16 @@ make e2e        # end-to-end test: drives real app switching and verifies
 
 The generated `FunctionRows.xcodeproj` is intentionally git-ignored —
 regenerate it any time with `xcodegen` or `make generate`.
+
+### Cutting a release
+
+Bump `CFBundleShortVersionString` in `project.yml`, commit, and push a
+matching tag — the [release workflow](.github/workflows/release.yml) builds a
+universal binary and publishes a DMG to Releases:
+
+```
+git tag v1.0.0 && git push origin v1.0.0
+```
 
 For daily use, copy `build/Build/Products/Release/FunctionRows.app` to
 `/Applications` and enable *Launch at login* from the menu. Note the login

@@ -1,0 +1,68 @@
+name: Release
+
+# Build and publish a release DMG whenever a version tag (v*) is pushed.
+# The app is ad-hoc signed: users get a one-time Gatekeeper prompt on first
+# open (right-click → Open). If a Developer ID certificate is ever added,
+# extend this workflow with signing + notarization and the prompt disappears.
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: macos-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install xcodegen
+        run: brew install xcodegen
+
+      - name: Stamp version from tag
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          sed -i '' "s/CFBundleShortVersionString: \".*\"/CFBundleShortVersionString: \"$VERSION\"/" project.yml
+          grep CFBundleShortVersionString project.yml
+        id: ver
+
+      - name: Generate Xcode project
+        run: xcodegen
+
+      - name: Build universal binary
+        run: |
+          xcodebuild -project FunctionRows.xcodeproj -scheme FunctionRows \
+            -configuration Release -derivedDataPath build build \
+            ARCHS="arm64 x86_64" ONLY_ACTIVE_ARCH=NO
+
+      - name: Verify build product
+        run: |
+          APP="build/Build/Products/Release/FunctionRows.app"
+          lipo -info "$APP/Contents/MacOS/FunctionRows"
+          plutil -p "$APP/Contents/Info.plist" | grep -i uielement
+
+      - name: Package DMG
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          APP="build/Build/Products/Release/FunctionRows.app"
+          mkdir -p dmg-src
+          cp -R "$APP" dmg-src/
+          ln -s /Applications dmg-src/Applications
+          diskutil image create from dmg-src --volumeName FunctionRows \
+            --format UDZO "FunctionRows-$VERSION.dmg" 2>/dev/null \
+            || hdiutil create -volname FunctionRows -srcfolder dmg-src -ov -format UDZO \
+                 "FunctionRows-$VERSION.dmg"
+          ls -la FunctionRows-*.dmg
+
+      - name: Publish GitHub release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          VERSION="${{ steps.ver.outputs.version }}"
+          gh release create "$GITHUB_REF_NAME" \
+            --title "FunctionRows $VERSION" \
+            --notes-file .github/release-notes.md \
+            "FunctionRows-$VERSION.dmg"
